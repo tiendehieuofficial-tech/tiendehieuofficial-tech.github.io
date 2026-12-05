@@ -18,9 +18,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 h1,h2,.big{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
 header{background:var(--navy);color:#fdf6ea;padding:22px max(5vw,16px) 0}
 .top{display:flex;gap:16px;align-items:center;max-width:var(--w,1100px);margin:auto}
+.gname{max-width:var(--w,1100px);margin:18px auto 0;color:var(--yel);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .top img{width:72px;height:72px;border-radius:50%;border:3px solid var(--yel);flex:none}
 .top h1{font-size:clamp(24px,4.4vw,40px);margin:0}.top p{margin:4px 0 0;color:#d7dbe6}
-nav{display:flex;gap:8px;overflow-x:auto;max-width:var(--w,1100px);margin:18px auto 0;padding-bottom:0;scrollbar-width:none}
+nav{display:flex;gap:8px;overflow-x:auto;max-width:var(--w,1100px);margin:8px auto 0;padding-bottom:0;scrollbar-width:none}
 nav a{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#fdf6ea;text-decoration:none;font-weight:600;background:#2c3a5c;min-height:44px}
 nav a.on{background:var(--bg);color:var(--ink)}
 nav .soon{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#a9b0c4;font-weight:600;border:1px dashed #4a5878;border-bottom:0;cursor:default;min-height:44px}nav .soon i{font-style:normal;font-size:12px;background:var(--yel);color:#1f2a44;border-radius:999px;padding:2px 8px;margin-left:6px}
@@ -72,7 +73,7 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 .top>a{flex:none;display:block}.top>a img{display:block}@media(max-width:600px){.top img{width:56px;height:56px}.top{gap:12px}}
 </style></head><body>
 <header><div class="back"><a href="../">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
-<nav id="nav"><a href="../luong/" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
+<div class="gname" id="gname">Thuế cá nhân</div><nav id="nav"><a href="../luong/" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
 <div class="grid"><div class="card">
@@ -202,7 +203,7 @@ const rows=a=>'<table>'+a.map(([k,v,c])=>`<tr class="${c||''}"><td>${k}</td><td>
 const bar=parts=>{const tot=parts.reduce((s,p)=>s+p[1],0)||1;return '<div class="bar">'+parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}"></i>`).join('')+'</div><div class="key">'+parts.map(p=>`<span style="--c:${p[2]}">${p[0]} ${Math.round(p[1]/tot*100)}%</span>`).join('')+'</div>'};
 const share=(id,txt)=>`<div class="acts"><button data-copy="${id}">Sao chép kết quả</button></div>`;
 const shareText={};
-const VID={luong:['Lương gross và net khác gì nhau?','Video #1 lên sóng thứ Sáu 11/12, 19:30.'],thue:['Thuế TNCN tính thế nào?','Video #2 lên sóng thứ Sáu 18/12, 19:30.'],'quyet-toan':['Quyết toán thuế: vì sao có người được hoàn tiền','Video #3 lên sóng thứ Sáu 25/12, 19:30.'],'giam-tru':['Giảm trừ gia cảnh: ai được đăng ký người phụ thuộc','Video #4 lên sóng thứ Sáu 1/1, 19:30.'],bhxh:['Bảo hiểm xã hội trừ vào lương để làm gì?','Video #5 lên sóng thứ Sáu 8/1, 19:30.'],'lai-kep':['Lãi kép: bắt đầu sớm 5 năm khác gì?','Video lên sóng thứ Sáu 15/1, 19:30.']};
+const VID={"luong": ["Lương gross và net khác gì nhau?", "Video #1 lên sóng thứ Sáu 11/12, 19:30.", ""], "thue": ["Thuế thu nhập cá nhân tính thế nào?", "Video #2 lên sóng thứ Sáu 18/12, 19:30.", ""], "quyet-toan": ["Quyết toán thuế: vì sao có người được hoàn tiền", "Video #3 lên sóng thứ Sáu 25/12, 19:30.", ""], "giam-tru": ["Giảm trừ gia cảnh: ai được đăng ký người phụ thuộc", "Video #4 lên sóng thứ Sáu 1/1, 19:30.", ""], "bhxh": ["Bảo hiểm xã hội trừ vào lương để làm gì?", "Video #5 lên sóng thứ Sáu 8/1, 19:30.", ""], "lai-kep": ["Lãi kép: bắt đầu sớm 5 năm khác gì?", "Video #6 lên sóng thứ Sáu 15/1, 19:30.", ""]};
 const LINK='Tính thử tại Hộp công cụ Tiền Dễ Hiểu (YouTube @tiendehieu)';
 
 function luong(){const o={npt:int('l-npt',0,9),vung:$('l-vung').value,base:num('l-base')||0,mien:num('l-mien')||0};const v=num('l-sal')||0;
@@ -269,9 +270,10 @@ function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:Math.m
  kDraw=draw;draw();kro.disconnect();kro.observe(s)}
 let kDraw=null;const kro=new ResizeObserver(()=>kDraw&&kDraw());
 
-const UPD='Theo quy định thuế, bảo hiểm hiện hành · cập nhật lần cuối 5/12/2026';
+const UPD='Theo quy định thuế, bảo hiểm hiện hành · cập nhật lần cuối 5/12/2026',UPD0='Cập nhật lần cuối 5/12/2026',NOLAW={'lai-kep':1};
+const GN={lbh:'Lương và bảo hiểm',thue:'Thuế cá nhân',doi:'Tiền bạc đời thường',kd:'Kinh doanh và kế toán'};
 const RUN0={luong,thue,'quyet-toan':qtc,'giam-tru':gtc,bhxh:bhc,'lai-kep':lk};
-const RUN={};for(const k in RUN0)RUN[k]=()=>{RUN0[k]();const o=document.querySelector('#s-'+k+' .res');if(o&&!o.querySelector('.upd')){const q=document.createElement('p');q.className='note upd';q.textContent=UPD;o.appendChild(q)}};
+const RUN={};for(const k in RUN0)RUN[k]=()=>{RUN0[k]();const o=document.querySelector('#s-'+k+' .res');if(o&&!o.querySelector('.upd')){const q=document.createElement('p');q.className='note upd';q.textContent=NOLAW[k]?UPD0:UPD;o.appendChild(q)}};
 const IDS=[...document.querySelectorAll('main input,main select')].map(e=>e.id).filter(Boolean);
 function fmtIn(el){if(el.dataset.m===undefined)return;const v=parseM(el);if(!isFinite(v))return;el.value=v.toLocaleString('vi-VN');echo(el)}
 function echo(el){let e=el.nextElementSibling;if(!e||!e.classList.contains('echo')){e=document.createElement('small');e.className='echo';el.after(e)}const v=parseM(el);const same=isFinite(v)&&el.value.replace(/[.\s]/g,'')===String(v);e.textContent=isFinite(v)&&v>0&&!same?'Đang hiểu là: '+f(v)+(v>=1e6?' ('+(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' triệu)':''):''}
@@ -279,8 +281,8 @@ function save(){try{const o={st};IDS.forEach(id=>{const e=$(id);o[id]=e.type=='c
 function load(){try{const o=JSON.parse(localStorage.getItem('tdh-tools')||'null');if(!o)return;Object.assign(st,o.st||{});IDS.forEach(id=>{if(o[id]===undefined)return;const e=$(id);e.type=='checkbox'?e.checked=o[id]:e.value=o[id]})}catch(e){}}
 function segs(){document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]==b.dataset.v)))}
 function cur(){const h=location.hash.slice(1);return RUN[h]?h:(RUN[window.TDH_TAB]?window.TDH_TAB:'luong')}
-function route(){const k=cur();document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id=='s-'+k));const g=document.querySelector('#nav a[data-t="'+k+'"]').dataset.g;document.querySelectorAll('#nav [data-g]').forEach(x=>x.hidden=x.dataset.g!=g);document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.t==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
- $('cta-h').textContent='Xem video: '+VID[k][0];$('cta-p').textContent=VID[k][1]+' Mỗi thứ Sáu 19:30 có một video 10 phút về lương, thuế, bảo hiểm và tiền bạc đời thường.';segs();RUN[k]()}
+function route(){const k=cur();document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id=='s-'+k));const g=document.querySelector('#nav a[data-t="'+k+'"]').dataset.g;document.querySelectorAll('#nav [data-g]').forEach(x=>x.hidden=x.dataset.g!=g);$('gname').textContent=GN[g]||'';document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.t==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+ $('cta-h').textContent='Xem video: '+VID[k][0];let w=$('cta-v');if(VID[k][2]){if(!w){w=document.createElement('a');w.id='cta-v';w.target='_blank';w.rel='noopener';w.textContent='▶ Xem video';document.querySelector('.cta .acts').prepend(w)}w.href=VID[k][2];w.hidden=false}else if(w)w.hidden=true;$('cta-p').textContent=VID[k][1]+' Mỗi thứ Sáu 19:30 có một video 10 phút về lương, thuế, bảo hiểm và tiền bạc đời thường.';segs();RUN[k]()}
 load();document.querySelectorAll('main input[data-m]').forEach(el=>{fmtIn(el);echo(el)});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.dataset.m!==undefined)echo(e.target);RUN[cur()]();save()});
 document.querySelector('main').addEventListener('change',e=>{fmtIn(e.target);RUN[cur()]();save()});
