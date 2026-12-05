@@ -74,8 +74,8 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 .back{max-width:var(--w,1100px);margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.back a{color:#fdf6ea;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;background:#2c3a5c;min-height:40px;display:inline-flex;align-items:center}.back a:hover{background:#3a4a72}
 .top>a{flex:none;display:block}.top>a img{display:block}@media(max-width:600px){.top img{width:56px;height:56px}.top{gap:12px}}
 </style></head><body>
-<header><div class="back"><a href="../?v=202612051619">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
-<div class="gname" id="gname">Tiền bạc đời thường</div><nav id="nav"><a href="../luong/?v=202612051619" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051619" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051619" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051619" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051619" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051619" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
+<header><div class="back"><a href="../?v=202612051621">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
+<div class="gname" id="gname">Tiền bạc đời thường</div><nav id="nav"><a href="../luong/?v=202612051621" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051621" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051621" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051621" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051621" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051621" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
 <div class="grid"><div class="card">
@@ -141,10 +141,12 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 <section id="s-lai-kep"><p class="intro">Gửi đều mỗi tháng, sau vài năm có bao nhiêu?</p>
 <div class="grid"><div class="card">
 <label for="k-m">Gửi mỗi tháng</label><input id="k-m" inputmode="decimal" data-m value="2000000" placeholder="Ví dụ: 2 (= 2 triệu)">
-<label for="k-y">Số năm</label><input id="k-y" type="number" min="1" max="50" value="10">
+<label for="k-y">Số năm (tính đến lúc rút tiền)</label><input id="k-y" type="number" min="1" max="50" value="20">
 <details class="adv"><summary>Tùy chọn nâng cao</summary>
 <label for="k-start">Số tiền có sẵn</label><input id="k-start" inputmode="decimal" data-m value="10000000">
 <label for="k-r">Lãi suất %/năm (ví dụ 6, tối đa 30)</label><input id="k-r" inputmode="decimal" value="6">
+<label for="k-stop">Chỉ góp trong mấy năm đầu rồi dừng <small>(để trống = góp suốt)</small></label><input id="k-stop" type="number" min="1" max="50" placeholder="Ví dụ: 10">
+<label for="k-late">So với người bắt đầu muộn mấy năm</label><input id="k-late" type="number" min="1" max="45" value="10">
 </details>
 </div><div class="card res" id="k-out"></div></div></section>
 
@@ -189,7 +191,7 @@ function bestSplit(a,b,kids,o={}){const base=g2n(a.g,{...o,npt:a.n}).t+g2n(b.g,{
  for(let k=0;k<=kids;k++){const t=g2n(a.g,{...o,npt:a.n+k}).t+g2n(b.g,{...o,npt:b.n+kids-k}).t;const r={k,t,save:base-t};all.push(r);if(!best||t<best.t)best=r}
  return{base,best,all}}
 function laikep(o){const r=o.rate/100/12,n=o.years*12;let bal=o.start,dep=o.start,rows=[[0,bal,dep]];
- for(let i=1;i<=n;i++){bal=bal*(1+r)+o.monthly;dep+=o.monthly;if(i%12==0)rows.push([i/12,R(bal),dep])}return{bal:R(bal),dep,int:R(bal)-dep,rows}}
+ const sm=o.stop>0?Math.min(o.stop,o.years)*12:n;for(let i=1;i<=n;i++){const m=i<=sm?o.monthly:0;bal=bal*(1+r)+m;dep+=m;if(i%12==0)rows.push([i/12,R(bal),dep])}return{bal:R(bal),dep,int:R(bal)-dep,rows}}
 function huu(o){const y=o.years;let p=0;if(o.sex=='nu'){if(y>=15)p=45+2*(y-15)}else{if(y>=20)p=45+2*(y-20);else if(y>=15)p=40+(y-15)}return Math.min(p,75)}
 function tn(base,v,months){const m=R(Math.min(base*.6,5*P.vung[v]));let d=0;if(months>=12)d=months<=36?3:Math.min(12,3+Math.floor((months-36)/12));return{m,d}}
 
@@ -206,7 +208,7 @@ const rows=a=>'<table>'+a.map(([k,v,c])=>`<tr class="${c||''}"><td>${k}</td><td>
 const bar=parts=>{const tot=parts.reduce((s,p)=>s+p[1],0)||1;return '<div class="bar">'+parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}"></i>`).join('')+'</div><div class="key">'+parts.map(p=>`<span style="--c:${p[2]}">${p[0]} ${Math.round(p[1]/tot*100)}%</span>`).join('')+'</div>'};
 const share=(id,txt)=>`<div class="acts"><button data-copy="${id}">Sao chép kết quả</button></div>`;
 const shareText={};
-const VID={"luong": ["Lương 20 triệu, về tay bao nhiêu? Gross – net 2026", "Video #1 lên sóng thứ Sáu 11/12, 19:30.", ""], "thue": ["Freelance bị giữ 10% thuế: lấy lại thế nào?", "Video #2 lên sóng thứ Sáu 18/12, 19:30.", ""], "quyet-toan": ["Quyết toán thuế 2026: bạn có tiền được hoàn?", "Video #3 lên sóng thứ Sáu 25/12, 19:30.", ""], "giam-tru": ["Giảm trừ gia cảnh 2026: ai được đăng ký?", "Video #4 lên sóng thứ Sáu 1/1, 19:30.", ""], "bhxh": ["Bảo hiểm trừ vào lương đi đâu? Bạn nhận lại gì", "Video #5 lên sóng thứ Sáu 8/1, 19:30.", ""], "lai-kep": ["Lãi kép: bắt đầu sớm 10 năm khác gì?", "Video #6 lên sóng thứ Sáu 15/1, 19:30.", ""]};
+const VID={"luong": ["Lương 20 triệu, về tay bao nhiêu? Gross – net 2026", "Video #1 lên sóng thứ Sáu 11/12, 19:30.", ""], "thue": ["Freelance bị giữ 10% thuế: lấy lại thế nào?", "Video #2 lên sóng thứ Sáu 18/12, 19:30.", ""], "quyet-toan": ["Quyết toán thuế 2026: bạn có tiền được hoàn?", "Video #3 lên sóng thứ Sáu 25/12, 19:30.", ""], "giam-tru": ["Giảm trừ gia cảnh 2026: ai được đăng ký?", "Video #4 lên sóng thứ Sáu 1/1, 19:30.", ""], "bhxh": ["Bảo hiểm trừ vào lương đi đâu? Bạn nhận lại gì", "Video #5 lên sóng thứ Sáu 8/1, 19:30.", ""], "lai-kep": ["Để dành 10 năm rồi dừng, vẫn hơn người góp 25 năm?", "Video #6 lên sóng thứ Sáu 15/1, 19:30.", ""]};
 const LINK='Tính thử tại Hộp công cụ Tiền Dễ Hiểu (YouTube @tiendehieu)';
 
 function luong(){const o={npt:int('l-npt',0,9),vung:$('l-vung').value,base:num('l-base')||0,mien:num('l-mien')||0};const v=num('l-sal')||0;
@@ -260,10 +262,10 @@ function bhc(){const base=num('b-base')||0,v=$('b-vung').value,sex=$('b-sex').va
  shareText.bhxh=`Lương đóng BH ${f(base)}: mỗi tháng ${f(me+i.cty)} vào bảo hiểm mang tên mình (mình ${f(me)}, công ty ${f(i.cty)}). ${LINK}`}
 
 function rateIn(){const el=$('k-r');if(el.value.trim()==='')return 0;let v=parseFloat(el.value.replace(',','.'));if(!isFinite(v)||v<0||!/^\s*\d+([.,]\d*)?\s*$/.test(el.value)){v=isFinite(v)&&v>0?Math.min(v,30):0;el.value=String(v)}if(v>30){v=30;el.value='30'}return v}
-function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:rateIn(),years:int('k-y',1,50)};const r=laikep(o);
- const late=o.years>5?laikep({...o,years:o.years-5}):null;
- $('k-out').innerHTML=`<p class="lab">Sau ${o.years} năm bạn có</p><div class="big">${f(r.bal)}</div><p style="margin:0">Tiền bạn bỏ vào ${f(r.dep)}, tiền lãi đẻ ra <b>${f(r.int)}</b>.</p><div class="fig"><svg id="k-svg" role="img" aria-label="Biểu đồ số dư theo năm"></svg></div><div class="key"><span style="--c:#2bb3a3">Tổng số dư</span><span style="--c:#f8c63d">Tiền gốc bạn bỏ vào</span></div>`+
- `<p class="note">Lãi suất ${o.rate}%/năm là con số bạn nhập (mặc định 6% chỉ là ví dụ). Tính lãi nhập gốc hằng tháng, chưa trừ lạm phát.</p>`+(late?`<div class="tip">Chờ 5 năm mới bắt đầu (chỉ gửi ${o.years-5} năm), bạn có ${f(late.bal)}, ít hơn <b>${f(r.bal-late.bal)}</b>.</div>`:'')+share('lai-kep');
+function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:rateIn(),years:int('k-y',1,50)};const sv=$('k-stop').value.trim();o.stop=sv===''?0:int('k-stop',1,o.years);const L=int('k-late',1,45);const r=laikep(o);
+ const late=o.years>L?laikep({...o,years:o.years-L,stop:0}):null;
+ $('k-out').innerHTML=`<p class="lab">Sau ${o.years} năm bạn có</p><div class="big">${f(r.bal)}</div><p style="margin:0">${o.stop&&o.stop<o.years?`Góp ${o.stop} năm đầu rồi dừng, để tiền tự lớn thêm ${o.years-o.stop} năm. `:''}Tiền bạn bỏ vào ${f(r.dep)}, tiền lãi đẻ ra <b>${f(r.int)}</b>.</p><div class="fig"><svg id="k-svg" role="img" aria-label="Biểu đồ số dư theo năm"></svg></div><div class="key"><span style="--c:#2bb3a3">Tổng số dư</span><span style="--c:#f8c63d">Tiền gốc bạn bỏ vào</span></div>`+
+ `<p class="note">Lãi suất ${o.rate}%/năm là con số bạn nhập (mặc định 6% chỉ là ví dụ). Lãi mỗi tháng = lãi năm chia 12, nhập gốc hằng tháng, góp vào cuối tháng; chưa trừ lạm phát.</p>`+(late?`<div class="tip">Người bắt đầu muộn ${L} năm, góp đều ${o.years-L} năm đến cùng thời điểm rút: bỏ vào ${f(late.dep)}, có ${f(late.bal)}. ${r.bal>=late.bal?`Bạn vẫn hơn <b>${f(r.bal-late.bal)}</b>`:`Người đó hơn bạn <b>${f(late.bal-r.bal)}</b>`}.</div>`:'')+share('lai-kep');
  shareText['lai-kep']=`Gửi ${f(o.monthly)}/tháng, lãi ${o.rate}%/năm, sau ${o.years} năm có ${f(r.bal)} (lãi ${f(r.int)}). ${LINK}`;
  const s=$('k-svg');const draw=()=>{if(!s.isConnected)return;const W=s.clientWidth,H=s.clientHeight,pad=W<520?8:44,max=Math.max(...r.rows.map(x=>x[1]),1),n=r.rows.length-1||1;
   const X=i=>pad+(W-pad-8)*i/n,Y=v=>H-24-(H-34)*v/max,path=k=>r.rows.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x[k]).toFixed(1)).join('');
