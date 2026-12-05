@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tính thuế thu nhập cá nhân 2026 | Tiền Dễ Hiểu</title>
+<title>Tính thuế thu nhập cá nhân | Tiền Dễ Hiểu</title>
 <meta name="description" content="Xem thu nhập rơi vào bậc thuế nào trong biểu 5 bậc mới, cho người có lương và người làm tự do.">
-<meta property="og:title" content="Tính thuế thu nhập cá nhân 2026"><meta property="og:description" content="Xem thu nhập rơi vào bậc thuế nào trong biểu 5 bậc mới, cho người có lương và người làm tự do."><meta property="og:image" content="https://tiendehieuofficial-tech.github.io/anh-lon.png">
+<meta property="og:title" content="Tính thuế thu nhập cá nhân"><meta property="og:description" content="Xem thu nhập rơi vào bậc thuế nào trong biểu 5 bậc mới, cho người có lương và người làm tự do."><meta property="og:image" content="https://tiendehieuofficial-tech.github.io/anh-lon.png">
 <link rel="icon" href="../anh-lon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Montserrat:wght@700;800&display=swap">
 <style>
@@ -63,7 +63,7 @@ footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{b
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}.cta{grid-template-columns:minmax(0,1fr)}.cta img{display:none}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style></head><body>
-<header><div class="top"><a href="../" aria-label="Trang chủ Tiền Dễ Hiểu"><img alt="Anh Lọn" src="../anh-lon.png"></a><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí, số liệu 2026. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
+<header><div class="top"><a href="../" aria-label="Trang chủ Tiền Dễ Hiểu"><img alt="Anh Lọn" src="../anh-lon.png"></a><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí, cập nhật theo quy định mới nhất. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
 <nav id="nav"><a href="../luong/" data-t="luong">Lương gross ↔ net</a><a href="../thue/" data-t="thue">Thuế TNCN</a><a href="../quyet-toan/" data-t="quyet-toan">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/" data-t="giam-tru">Người phụ thuộc</a><a href="../bhxh/" data-t="bhxh">Bảo hiểm xã hội</a><a href="../lai-kep/" data-t="lai-kep">Lãi kép</a></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
@@ -79,7 +79,7 @@ footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{b
 </details>
 </div><div class="card res" id="l-out"></div></div></section>
 
-<section id="s-thue"><p class="intro">Thuế 2026 còn 5 bậc. Xem bạn nộp bao nhiêu.</p>
+<section id="s-thue"><p class="intro">Thuế TNCN có 5 bậc. Xem bạn nộp bao nhiêu.</p>
 <div class="grid"><div class="card">
 <div class="seg" data-k="tmode"><button data-v="l">Có lương</button><button data-v="f">Làm tự do</button></div>
 <div id="t-l"><label for="t-sal">Lương gross mỗi tháng</label><input id="t-sal" inputmode="decimal" data-m value="50000000" placeholder="Ví dụ: 50 (= 50 triệu)">
@@ -141,7 +141,7 @@ footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{b
 <div class="acts"><a href="https://www.youtube.com/@tiendehieu?sub_confirmation=1" target="_blank" rel="noopener">Đăng ký kênh YouTube</a><a class="fb" href="https://www.facebook.com/profile.php?id=61597375854549" target="_blank" rel="noopener">Theo dõi Facebook</a></div></div></div>
 </main>
 <footer>
-<p><b>Số liệu dùng trong công cụ</b> (áp dụng năm 2026, cập nhật ngày 5/12/2026)</p>
+<p><b>Số liệu dùng trong công cụ</b> (cập nhật lần cuối ngày 5/12/2026)</p>
 <ul>
 <li>Giảm trừ gia cảnh: 15,5 triệu/tháng cho bản thân, 6,2 triệu/tháng cho mỗi người phụ thuộc.</li>
 <li>Thuế thu nhập cá nhân: 5 bậc 5%, 10%, 20%, 30%, 35%.</li>
@@ -225,7 +225,7 @@ function qtc(){const r=qt({luong:num('q-luong')||0,bh:num('q-bh')||0,paid:num('q
  const ref=r.diff>=0;$('q-out').innerHTML=`<p class="lab">${ref?'Bạn được hoàn khoảng':'Bạn phải nộp thêm khoảng'}</p><div class="big ${ref?'':'neg'}">${f(Math.abs(r.diff))}</div>`+
  rows([['Tổng thu nhập chịu thuế',f(r.tn)],['− Bảo hiểm đã đóng',f(num('q-bh')||0)],['− Giảm trừ bản thân + người phụ thuộc',f(r.gt)],['− Khám chữa bệnh, học phí',f(r.yte+r.gd)],['Thu nhập tính thuế cả năm',f(r.ti)],['Thuế phải nộp cả năm',f(r.due)],['Thuế đã bị khấu trừ',f(r.paid)],[ref?'Được hoàn':'Nộp thêm',f(Math.abs(r.diff)),'t']])+
  (r.yte+r.gd>0?`<p class="note">Khoản khám chữa bệnh, học phí chỉ được trừ khi bạn tự quyết toán và có hóa đơn, chứng từ. Ủy quyền cho công ty thì không được trừ phần này.</p>`:'')+`<div class="tip">Giảm trừ bản thân luôn tính đủ 12 tháng (186 triệu), kể cả khi bạn chỉ đi làm vài tháng. Tự quyết toán trên eTax hoặc app eTax Mobile, hạn thường là cuối tháng 4 năm sau.</div>`+share('quyet-toan');
- shareText['quyet-toan']=`Quyết toán thuế 2026: ${ref?'được hoàn':'nộp thêm'} khoảng ${f(Math.abs(r.diff))}. ${LINK}`}
+ shareText['quyet-toan']=`Quyết toán thuế: ${ref?'được hoàn':'nộp thêm'} khoảng ${f(Math.abs(r.diff))}. ${LINK}`}
 const PRE={nghi:{'q-luong':180e6,'q-bh':18.9e6,'q-paid':3.81e6,'q-vl':0,'q-vlt':0,'q-nptm':0,'q-yte':0,'q-gd':0},hai:{'q-luong':240e6,'q-bh':25.2e6,'q-paid':1.44e6,'q-vl':60e6,'q-vlt':6e6,'q-nptm':0,'q-yte':0,'q-gd':0}};
 
 function gtc(){const a=num('g-a')||0,b=num('g-b')||0,k=int('g-k',1,6),r=bestSplit({g:a,n:0},{g:b,n:0},k),one=g2n(a).t-g2n(a,{npt:1}).t;
