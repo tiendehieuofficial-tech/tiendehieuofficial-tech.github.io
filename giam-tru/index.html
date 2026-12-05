@@ -25,7 +25,7 @@ nav{display:flex;gap:8px;overflow-x:auto;max-width:var(--w,1100px);margin:8px au
 nav a{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#fdf6ea;text-decoration:none;font-weight:600;background:#2c3a5c;min-height:44px}
 nav a.on{background:var(--bg);color:var(--ink)}
 nav .soon{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#a9b0c4;font-weight:600;border:1px dashed #4a5878;border-bottom:0;cursor:default;min-height:44px}nav .soon i{font-style:normal;font-size:12px;background:var(--yel);color:#1f2a44;border-radius:999px;padding:2px 8px;margin-left:6px}
-nav [hidden]{display:none}
+[hidden]{display:none!important}
 main{max-width:calc(var(--w,1100px) + 2*max(5vw,16px));margin:auto;padding:24px max(5vw,16px) 40px}
 section{display:none}section.on{display:block}
 .intro{font-size:18px;font-weight:600;max-width:70ch;margin:0 0 14px}.intro b{color:var(--coral-ink)}
@@ -51,12 +51,14 @@ button.on{background:var(--yel);color:#1f2a44;border-color:var(--yel)}.seg{margi
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px}td:first-child{width:56%}
 tr.t td{font-weight:700;border-bottom:0}tr.m td:last-child{color:var(--coral-ink)}
 .echo:empty{display:none}.echo{display:block;font-size:13px;color:var(--teal-ink);min-height:18px;margin-top:2px}.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.warn{border:2px solid var(--coral);background:light-dark(#fdecec,#3a2226)!important}.echo.w{color:var(--coral-ink)}
+.big{overflow-wrap:anywhere}@media(max-width:520px){.big{white-space:normal;font-size:clamp(30px,9vw,44px)}}
 .tip{background:light-dark(#fff4d1,#3a331b);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts button{background:var(--yel);color:#1f2a44;border-color:var(--yel)}
 .stairs{display:grid;gap:6px;margin-top:12px}.st{display:grid;grid-template-columns:84px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:14px}
 .st .tr{height:22px;background:var(--line);border-radius:6px;overflow:hidden}.st .tr i{display:block;height:100%;background:var(--coral)}.st b{text-align:right;font-variant-numeric:tabular-nums}
 .fig{position:relative;height:240px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.opt td:first-child{padding-right:8px}.opt td:last-child,.big{white-space:nowrap}.best td{color:var(--teal-ink);font-weight:700}
+.opt td:first-child{padding-right:8px}.opt td:last-child{white-space:nowrap}.best td{color:var(--teal-ink);font-weight:700}
 .verdict{font-size:22px;font-family:Montserrat,sans-serif;font-weight:800;margin:4px 0}
 .cta{background:var(--navy);color:#fdf6ea;border-radius:18px;padding:22px;margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .cta h2{margin:0;font-size:24px}.cta p{margin:6px 0 0;color:#d7dbe6}.cta .acts a{background:var(--coral);color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700;min-height:44px}.cta .acts a.fb{background:#fdf6ea;color:var(--navy)}
@@ -72,8 +74,8 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 .back{max-width:var(--w,1100px);margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.back a{color:#fdf6ea;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;background:#2c3a5c;min-height:40px;display:inline-flex;align-items:center}.back a:hover{background:#3a4a72}
 .top>a{flex:none;display:block}.top>a img{display:block}@media(max-width:600px){.top img{width:56px;height:56px}.top{gap:12px}}
 </style></head><body>
-<header><div class="back"><a href="../?v=202612051601">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
-<div class="gname" id="gname">Thuế cá nhân</div><nav id="nav"><a href="../luong/?v=202612051601" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051601" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051601" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051601" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051601" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051601" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
+<header><div class="back"><a href="../?v=202612051608">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
+<div class="gname" id="gname">Thuế cá nhân</div><nav id="nav"><a href="../luong/?v=202612051608" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051608" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051608" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051608" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051608" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051608" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
 <div class="grid"><div class="card">
@@ -142,7 +144,7 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 <label for="k-y">Số năm</label><input id="k-y" type="number" min="1" max="50" value="10">
 <details class="adv"><summary>Tùy chọn nâng cao</summary>
 <label for="k-start">Số tiền có sẵn</label><input id="k-start" inputmode="decimal" data-m value="10000000">
-<label for="k-r">Lãi suất %/năm (ví dụ 6)</label><input id="k-r" inputmode="decimal" value="6">
+<label for="k-r">Lãi suất %/năm (ví dụ 6, tối đa 30)</label><input id="k-r" inputmode="decimal" value="6">
 </details>
 </div><div class="card res" id="k-out"></div></div></section>
 
@@ -178,7 +180,7 @@ function ins(base,v){const b=Math.min(base,P.cap),u=Math.min(base,20*P.vung[v]);
 function g2n(g,o={}){const base=o.base>0?o.base:Math.max(0,g-(o.mien||0)),v=o.vung||'I',n=o.npt||0,m=o.mien||0;const b=ins(base,v);
  const bh=b.bhxh+b.bhyt+b.bhtn,gt=P.gt+n*P.npt,ti=Math.max(0,g-m-bh-gt),t=tax(ti);
  return{g,base,bh,b,gt,ti,t,net:g-bh-t,cost:g+b.cty}}
-function n2g(net,o={}){let lo=net,hi=net*2+2e8;for(let i=0;i<80;i++){const mid=(lo+hi)/2;(g2n(mid,o).net<net)?lo=mid:hi=mid}
+function n2g(net,o={}){if(!(net>0))return g2n(0,o);let lo=net,hi=net*2+2e8;for(let i=0;i<80;i++){const mid=(lo+hi)/2;(g2n(mid,o).net<net)?lo=mid:hi=mid}
  let g=Math.ceil(hi/1000)*1000;while(g>1000&&g2n(g-1000,o).net>=net)g-=1000;return g2n(g,o)}
 function qt(o){const gt=P.gt*12+P.npt*(o.nptM||0),yte=Math.min(o.yte||0,P.yte),gd=Math.min(o.gd||0,P.gd);
  const tn=(o.luong||0)+(o.vl||0),ti=Math.max(0,tn-(o.bh||0)-gt-yte-gd),due=tax(ti,12),paid=(o.paid||0)+(o.vlTax||0);
@@ -198,7 +200,8 @@ const tr=n=>(Math.round(n/1e5)/10).toLocaleString('vi-VN')+' tr';
 const st={dir:'g',tmode:'l'};
 const parseM=(el)=>{let raw=el.value.replace(/[\sđ]/gi,'');if(raw==='')return NaN;let v;if(/^\d{1,3}([.,]\d{3})+$/.test(raw))v=+raw.replace(/[.,]/g,'');else v=parseFloat(raw.replace(',','.'));if(!isFinite(v)||v<0)return 0;if(el.dataset.k!==undefined){if(v>0&&v<10)v*=1e6;else if(v>=10&&v<10000)v*=1e3}else if(el.dataset.m!==undefined&&v>0&&v<1000)v*=1e6;return Math.round(v)};
 const num=id=>{const el=$(id);if(!el)return 0;return parseM(el)};
-const int=(id,lo,hi)=>{let v=parseInt($(id).value,10);if(!isFinite(v))v=lo;return Math.max(lo,Math.min(hi,v))};
+const int=(id,lo,hi)=>{const el=$(id);let v=parseInt(el.value,10);if(!isFinite(v))return lo;const c=Math.max(lo,Math.min(hi,v));if(c!==v||String(c)!==el.value.trim())el.value=c;return c};
+const warn=t=>`<div class="tip warn">${t}</div>`;
 const rows=a=>'<table>'+a.map(([k,v,c])=>`<tr class="${c||''}"><td>${k}</td><td>${v}</td></tr>`).join('')+'</table>';
 const bar=parts=>{const tot=parts.reduce((s,p)=>s+p[1],0)||1;return '<div class="bar">'+parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}"></i>`).join('')+'</div><div class="key">'+parts.map(p=>`<span style="--c:${p[2]}">${p[0]} ${Math.round(p[1]/tot*100)}%</span>`).join('')+'</div>'};
 const share=(id,txt)=>`<div class="acts"><button data-copy="${id}">Sao chép kết quả</button></div>`;
@@ -208,8 +211,8 @@ const LINK='Tính thử tại Hộp công cụ Tiền Dễ Hiểu (YouTube @tien
 
 function luong(){const o={npt:int('l-npt',0,9),vung:$('l-vung').value,base:num('l-base')||0,mien:num('l-mien')||0};const v=num('l-sal')||0;
  $('l-sal-lab').textContent=st.dir=='g'?'Lương gross':'Lương net muốn nhận';
- const r=st.dir=='g'?g2n(v,o):n2g(v,o);const ti=r.ti;
- $('l-out').innerHTML=(st.dir=='g'?`<p class="lab">Lương net về tay mỗi tháng</p><div class="big">${f(r.net)}</div>`:`<p class="lab">Cần thỏa thuận lương gross</p><div class="big">${f(r.g)}</div>`)+
+ const r=st.dir=='g'||v<=0?g2n(v,o):n2g(v,o);const ti=r.ti;const wm=st.dir=='g'&&o.mien>v&&v>0?warn('Khoản miễn thuế không thể lớn hơn lương. Kiểm tra lại số ở ô Khoản miễn thuế.'):'';
+ $('l-out').innerHTML=wm+(st.dir=='g'?`<p class="lab">Lương net về tay mỗi tháng</p><div class="big">${f(r.net)}</div>`:`<p class="lab">Cần thỏa thuận lương gross</p><div class="big">${f(r.g)}</div>`)+
  bar([['Về tay',r.net,'#2bb3a3'],['Bảo hiểm',r.bh,'#f8c63d'],['Thuế',r.t,'#e85d5d']])+
  rows([['Lương gross',f(r.g)],['Bảo hiểm (bạn đóng)','− '+f(r.bh),'m'],['Thuế TNCN','− '+f(r.t),'m'],['Lương net',f(r.net),'t']])+
  `<details class="adv"><summary>Xem cách tính chi tiết</summary>`+rows([['BHXH 8%',f(r.b.bhxh)],['BHYT 1,5%',f(r.b.bhyt)],['BHTN 1%',f(r.b.bhtn)],['Giảm trừ gia cảnh',f(r.gt)],['Thu nhập tính thuế',f(ti)],['Công ty đóng thêm bảo hiểm',f(r.cost-r.g)],['Công ty thực chi cho bạn',f(r.cost)]])+`</details>`+share('luong');
@@ -231,7 +234,7 @@ function thue(){$('t-l').hidden=st.tmode!='l';$('t-f').hidden=st.tmode!='f';let 
  $('t-out').innerHTML=h+share('thue')}
 
 function qtc(){const r=qt({luong:num('q-luong')||0,bh:num('q-bh')||0,paid:num('q-paid')||0,vl:num('q-vl')||0,vlTax:num('q-vlt')||0,nptM:int('q-nptm',0,120),yte:num('q-yte')||0,gd:num('q-gd')||0});
- const ref=r.diff>=0;$('q-out').innerHTML=`<p class="lab">${ref?'Bạn được hoàn khoảng':'Bạn phải nộp thêm khoảng'}</p><div class="big ${ref?'':'neg'}">${f(Math.abs(r.diff))}</div>`+
+ const ref=r.diff>=0,wq=(num('q-paid')||0)+(num('q-vlt')||0)>(num('q-luong')||0)+(num('q-vl')||0)&&(num('q-paid')||0)+(num('q-vlt')||0)>0?warn('Thuế đã bị trừ đang lớn hơn cả thu nhập. Bạn kiểm tra lại số, có thể gõ nhầm số 0.'):'';$('q-out').innerHTML=wq+`<p class="lab">${ref?'Bạn được hoàn khoảng':'Bạn phải nộp thêm khoảng'}</p><div class="big ${ref?'':'neg'}">${f(Math.abs(r.diff))}</div>`+
  rows([['Tổng thu nhập chịu thuế',f(r.tn)],['− Bảo hiểm đã đóng',f(num('q-bh')||0)],['− Giảm trừ bản thân + người phụ thuộc',f(r.gt)],['− Khám chữa bệnh, học phí',f(r.yte+r.gd)],['Thu nhập tính thuế cả năm',f(r.ti)],['Thuế phải nộp cả năm',f(r.due)],['Thuế đã bị khấu trừ',f(r.paid)],[ref?'Được hoàn':'Nộp thêm',f(Math.abs(r.diff)),'t']])+
  (r.yte+r.gd>0?`<p class="note">Khoản khám chữa bệnh, học phí chỉ được trừ khi bạn tự quyết toán và có hóa đơn, chứng từ. Ủy quyền cho công ty thì không được trừ phần này.</p>`:'')+`<div class="tip">Giảm trừ bản thân luôn tính đủ 12 tháng (186 triệu), kể cả khi bạn chỉ đi làm vài tháng. Tự quyết toán trên eTax hoặc app eTax Mobile, hạn thường là cuối tháng 4 năm sau.</div>`+share('quyet-toan');
  shareText['quyet-toan']=`Quyết toán thuế: ${ref?'được hoàn':'nộp thêm'} khoảng ${f(Math.abs(r.diff))}. ${LINK}`}
@@ -250,13 +253,14 @@ function gtc(){const a=num('g-a')||0,b=num('g-b')||0,k=int('g-k',1,6),r=bestSpli
 
 function bhc(){const base=num('b-base')||0,v=$('b-vung').value,sex=$('b-sex').value,y=int('b-y',1,45),i=ins(base,v),me=i.bhxh+i.bhyt+i.bhtn,c=i.ctyParts;
  const p=huu({sex,years:y}),t=tn(base,v,y*12),b=Math.min(base,P.cap);
- $('b-out').innerHTML=`<p class="lab">Mỗi tháng chảy vào bảo hiểm mang tên bạn</p><div class="big">${f(me+i.cty)}</div><p style="margin:0">Bạn đóng ${f(me)}, công ty đóng thêm ${f(i.cty)}.</p>`+
+ $('b-out').innerHTML=(base>0&&base<P.vung[v]?warn(`Lương đóng bảo hiểm thấp hơn lương tối thiểu vùng ${v} (${f(P.vung[v])}/tháng). Mức đóng không được thấp hơn mức này, bạn kiểm tra lại số.`):'')+`<p class="lab">Mỗi tháng chảy vào bảo hiểm mang tên bạn</p><div class="big">${f(me+i.cty)}</div><p style="margin:0">Bạn đóng ${f(me)}, công ty đóng thêm ${f(i.cty)}.</p>`+
  bar([['Hưu trí, tử tuất',i.bhxh+c.huu,'#2bb3a3'],['Ốm đau, thai sản',c.om,'#f8c63d'],['Y tế',i.bhyt+c.bhyt,'#5b8def'],['Thất nghiệp',i.bhtn+c.bhtn,'#e85d5d'],['Tai nạn lao động',c.tnld,'#9aa3b8']])+
  rows([['Nghỉ ốm 5 ngày có giấy bác sĩ',f(b*.75/24*5)],[sex=='nu'?'Thai sản: nghỉ 6 tháng khi sinh con':'Vợ sinh con: bạn được nghỉ có hưởng chế độ',sex=='nu'?f(b*6):'theo ngày nghỉ'],['Mất việc: trợ cấp thất nghiệp',`${f(t.m)} × ${t.d} tháng`],[`Lương hưu sau ${y} năm đóng`,p?`${p}% lương bình quân ≈ ${f(b*p/100)}/tháng`:'chưa đủ 15 năm','t']])+
  `<p class="note">Ước tính theo mức lương hôm nay; lương hưu thật tính trên bình quân lương cả quá trình, có điều chỉnh trượt giá. Thất nghiệp: 60% lương đóng, tối đa 5 lần lương tối thiểu vùng, cần đóng đủ 12 tháng trong 24 tháng.</p>`+share('bhxh');
  shareText.bhxh=`Lương đóng BH ${f(base)}: mỗi tháng ${f(me+i.cty)} vào bảo hiểm mang tên mình (mình ${f(me)}, công ty ${f(i.cty)}). ${LINK}`}
 
-function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:Math.max(0,parseFloat(($('k-r').value||'0').replace(',','.'))||0),years:int('k-y',1,50)};const r=laikep(o);
+function rateIn(){const el=$('k-r');let v=parseFloat((el.value||'0').replace(',','.'));if(!isFinite(v)||v<0)v=0;if(v>30){v=30;el.value='30'}return v}
+function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:rateIn(),years:int('k-y',1,50)};const r=laikep(o);
  const late=o.years>5?laikep({...o,years:o.years-5}):null;
  $('k-out').innerHTML=`<p class="lab">Sau ${o.years} năm bạn có</p><div class="big">${f(r.bal)}</div><p style="margin:0">Tiền bạn bỏ vào ${f(r.dep)}, tiền lãi đẻ ra <b>${f(r.int)}</b>.</p><div class="fig"><svg id="k-svg" role="img" aria-label="Biểu đồ số dư theo năm"></svg></div><div class="key"><span style="--c:#2bb3a3">Tổng số dư</span><span style="--c:#f8c63d">Tiền gốc bạn bỏ vào</span></div>`+
  `<p class="note">Lãi suất ${o.rate}%/năm là con số bạn nhập (mặc định 6% chỉ là ví dụ). Tính lãi nhập gốc hằng tháng, chưa trừ lạm phát.</p>`+(late?`<div class="tip">Chờ 5 năm mới bắt đầu (chỉ gửi ${o.years-5} năm), bạn có ${f(late.bal)}, ít hơn <b>${f(r.bal-late.bal)}</b>.</div>`:'')+share('lai-kep');
@@ -276,7 +280,7 @@ const RUN0={luong,thue,'quyet-toan':qtc,'giam-tru':gtc,bhxh:bhc,'lai-kep':lk};
 const RUN={};for(const k in RUN0)RUN[k]=()=>{RUN0[k]();const o=document.querySelector('#s-'+k+' .res');if(o&&!o.querySelector('.upd')){const q=document.createElement('p');q.className='note upd';q.textContent=NOLAW[k]?UPD0:UPD;o.appendChild(q)}};
 const IDS=[...document.querySelectorAll('main input,main select')].map(e=>e.id).filter(Boolean);
 function fmtIn(el){if(el.dataset.m===undefined)return;const v=parseM(el);if(!isFinite(v))return;el.value=v.toLocaleString('vi-VN');echo(el)}
-function echo(el){let e=el.nextElementSibling;if(!e||!e.classList.contains('echo')){e=document.createElement('small');e.className='echo';el.after(e)}const v=parseM(el);const same=isFinite(v)&&el.value.replace(/[.\s]/g,'')===String(v);e.textContent=isFinite(v)&&v>0&&!same?'Đang hiểu là: '+f(v)+(v>=1e6?' ('+(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' triệu)':''):''}
+function echo(el){let e=el.nextElementSibling;if(!e||!e.classList.contains('echo')){e=document.createElement('small');e.className='echo';el.after(e)}const v=parseM(el);const same=isFinite(v)&&el.value.replace(/[.\s]/g,'')===String(v);const small=el.dataset.k===undefined&&isFinite(v)&&v>=1000&&v<100000;e.classList.toggle('w',small);e.textContent=small?`Bạn đang nhập ${f(v)}. Ý bạn là ${(v/1000).toLocaleString('vi-VN')} triệu? Gõ ${(v/1000).toLocaleString('vi-VN')} hoặc ${f(v*1000)}.`:isFinite(v)&&v>0&&!same?'Đang hiểu là: '+f(v)+(v>=1e6?' ('+(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' triệu)':''):''}
 function save(){try{const o={st};IDS.forEach(id=>{const e=$(id);o[id]=e.type=='checkbox'?e.checked:e.value});localStorage.setItem('tdh-tools',JSON.stringify(o))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem('tdh-tools')||'null');if(!o)return;Object.assign(st,o.st||{});IDS.forEach(id=>{if(o[id]===undefined)return;const e=$(id);e.type=='checkbox'?e.checked=o[id]:e.value=o[id]})}catch(e){}}
 function segs(){document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]==b.dataset.v)))}
