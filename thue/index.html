@@ -58,7 +58,7 @@ tr.t td{font-weight:700;border-bottom:0}tr.m td:last-child{color:var(--coral-ink
 .cta{background:var(--navy);color:#fdf6ea;border-radius:18px;padding:22px;margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .cta h2{margin:0;font-size:24px}.cta p{margin:6px 0 0;color:#d7dbe6}.cta .acts a{background:var(--coral);color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700;min-height:44px}.cta .acts a.fb{background:#fdf6ea;color:var(--navy)}
 .cta img{width:64px;height:64px;border-radius:50%}
-footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;color:var(--ink)}footer{font-size:14px;color:var(--mute);max-width:1100px;margin:auto;padding:0 max(5vw,16px) 40px}
+footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}.flinks a{color:var(--ink)}footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{margin-top:14px;color:var(--mute)}footer{font-size:14px;color:var(--mute);max-width:1100px;margin:auto;padding:0 max(5vw,16px) 40px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}.cta{grid-template-columns:minmax(0,1fr)}.cta img{display:none}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -141,7 +141,7 @@ footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{b
 <div class="acts"><a href="https://www.youtube.com/@tiendehieu?sub_confirmation=1" target="_blank" rel="noopener">Đăng ký kênh YouTube</a><a class="fb" href="https://www.facebook.com/profile.php?id=61597375854549" target="_blank" rel="noopener">Theo dõi Facebook</a></div></div></div>
 </main>
 <footer>
-<p><b>Số liệu dùng trong công cụ</b> (cập nhật lần cuối ngày 5/12/2026)</p>
+<details class="src"><summary>Số liệu và căn cứ (cập nhật lần cuối ngày 5/12/2026)</summary>
 <ul>
 <li>Giảm trừ gia cảnh: 15,5 triệu/tháng cho bản thân, 6,2 triệu/tháng cho mỗi người phụ thuộc.</li>
 <li>Thuế thu nhập cá nhân: 5 bậc 5%, 10%, 20%, 30%, 35%.</li>
@@ -149,9 +149,9 @@ footer ul{margin:0 0 8px;padding-left:20px}footer li{margin:2px 0}footer .copy{b
 <li>Làm tự do: nhận từ 5 triệu/lần sẽ bị giữ trước 10%.</li>
 </ul>
 <p>Căn cứ: Luật Thuế thu nhập cá nhân 2025, Luật Bảo hiểm xã hội 2024 và các nghị định hướng dẫn mới nhất.</p>
-<p>Kết quả chỉ để bạn tham khảo, không thay cho tư vấn của cơ quan thuế hay kế toán. Số bạn gõ chỉ lưu trên máy bạn, không gửi đi đâu.</p>
-<p><button type="button" id="clear">Xóa số đã nhập trên máy này</button></p>
-<p class="copy">© 2026 Tiền Dễ Hiểu. Công cụ, nội dung và hình Anh Lọn thuộc bản quyền của kênh YouTube Tiền Dễ Hiểu (@tiendehieu). Bạn cứ thoải mái dùng và chia sẻ đường link; vui lòng không sao chép, chỉnh sửa hay đăng lại dưới tên khác.</p>
+</details>
+<div class="flinks"><button type="button" id="clear">Xóa số đã nhập</button><a href="../mien-tru/#mien-tru">Miễn trừ trách nhiệm</a><a href="../mien-tru/#rieng-tu">Quyền riêng tư</a><a href="../mien-tru/#ban-quyen">Bản quyền</a></div>
+<p class="copy">© 2026 Tiền Dễ Hiểu · Kênh YouTube @tiendehieu</p>
 </footer>
 <div class="toast" id="toast">Đã sao chép</div>
 <script>window.TDH_TAB="thue"</script><script>
