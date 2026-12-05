@@ -23,6 +23,8 @@ header{background:var(--navy);color:#fdf6ea;padding:22px max(5vw,16px) 0}
 nav{display:flex;gap:8px;overflow-x:auto;max-width:var(--w,1100px);margin:18px auto 0;padding-bottom:0;scrollbar-width:none}
 nav a{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#fdf6ea;text-decoration:none;font-weight:600;background:#2c3a5c;min-height:44px}
 nav a.on{background:var(--bg);color:var(--ink)}
+nav .soon{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;color:#a9b0c4;font-weight:600;border:1px dashed #4a5878;border-bottom:0;cursor:default;min-height:44px}nav .soon i{font-style:normal;font-size:12px;background:var(--yel);color:#1f2a44;border-radius:999px;padding:2px 8px;margin-left:6px}
+nav [hidden]{display:none}
 main{max-width:calc(var(--w,1100px) + 2*max(5vw,16px));margin:auto;padding:24px max(5vw,16px) 40px}
 section{display:none}section.on{display:block}
 .intro{font-size:18px;font-weight:600;max-width:70ch;margin:0 0 14px}.intro b{color:var(--coral-ink)}
@@ -70,7 +72,7 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 .top>a{flex:none;display:block}.top>a img{display:block}@media(max-width:600px){.top img{width:56px;height:56px}.top{gap:12px}}
 </style></head><body>
 <header><div class="back"><a href="../">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
-<nav id="nav"><a href="../luong/" data-t="luong">Lương gross ↔ net</a><a href="../thue/" data-t="thue">Thuế TNCN</a><a href="../quyet-toan/" data-t="quyet-toan">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/" data-t="giam-tru">Người phụ thuộc</a><a href="../bhxh/" data-t="bhxh">Bảo hiểm xã hội</a><a href="../lai-kep/" data-t="lai-kep">Lãi kép</a></nav></header>
+<nav id="nav"><a href="../luong/" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
 <div class="grid"><div class="card">
@@ -277,7 +279,7 @@ function save(){try{const o={st};IDS.forEach(id=>{const e=$(id);o[id]=e.type=='c
 function load(){try{const o=JSON.parse(localStorage.getItem('tdh-tools')||'null');if(!o)return;Object.assign(st,o.st||{});IDS.forEach(id=>{if(o[id]===undefined)return;const e=$(id);e.type=='checkbox'?e.checked=o[id]:e.value=o[id]})}catch(e){}}
 function segs(){document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]==b.dataset.v)))}
 function cur(){const h=location.hash.slice(1);return RUN[h]?h:(RUN[window.TDH_TAB]?window.TDH_TAB:'luong')}
-function route(){const k=cur();document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id=='s-'+k));document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.t==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+function route(){const k=cur();document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id=='s-'+k));const g=document.querySelector('#nav a[data-t="'+k+'"]').dataset.g;document.querySelectorAll('#nav [data-g]').forEach(x=>x.hidden=x.dataset.g!=g);document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.t==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
  $('cta-h').textContent='Xem video: '+VID[k][0];$('cta-p').textContent=VID[k][1]+' Mỗi thứ Sáu 19:30 có một video 10 phút về lương, thuế, bảo hiểm và tiền bạc đời thường.';segs();RUN[k]()}
 load();document.querySelectorAll('main input[data-m]').forEach(el=>{fmtIn(el);echo(el)});
 document.querySelector('main').addEventListener('input',e=>{if(e.target.dataset.m!==undefined)echo(e.target);RUN[cur()]();save()});
