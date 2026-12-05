@@ -74,8 +74,8 @@ footer details.src summary{cursor:pointer;font-weight:600;min-height:44px;displa
 .back{max-width:var(--w,1100px);margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap}.back a{color:#fdf6ea;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;background:#2c3a5c;min-height:40px;display:inline-flex;align-items:center}.back a:hover{background:#3a4a72}
 .top>a{flex:none;display:block}.top>a img{display:block}@media(max-width:600px){.top img{width:56px;height:56px}.top{gap:12px}}
 </style></head><body>
-<header><div class="back"><a href="../?v=202612051608">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
-<div class="gname" id="gname">Thuế cá nhân</div><nav id="nav"><a href="../luong/?v=202612051608" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051608" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051608" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051608" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051608" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051608" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
+<header><div class="back"><a href="../?v=202612051610">← Trang chủ</a></div><div class="top"><img alt="Anh Lọn" src="../anh-lon.png"><div><h1><a href="../" style="color:inherit;text-decoration:none">Tiền Dễ Hiểu</a></h1><p>Miễn phí. Của kênh YouTube Tiền Dễ Hiểu.</p></div></div>
+<div class="gname" id="gname">Thuế cá nhân</div><nav id="nav"><a href="../luong/?v=202612051610" data-t="luong" data-g="lbh">Lương gross ↔ net</a><a href="../bhxh/?v=202612051610" data-t="bhxh" data-g="lbh">Bảo hiểm xã hội</a><a href="../thue/?v=202612051610" data-t="thue" data-g="thue">Thuế TNCN</a><a href="../quyet-toan/?v=202612051610" data-t="quyet-toan" data-g="thue">Quyết toán: hoàn hay nộp?</a><a href="../giam-tru/?v=202612051610" data-t="giam-tru" data-g="thue">Người phụ thuộc</a><a href="../lai-kep/?v=202612051610" data-t="lai-kep" data-g="doi">Lãi kép</a><span class="soon" data-g="doi" title="Công cụ đang phát triển">Trả góp 0% <i>Đang phát triển</i></span></nav></header>
 <main>
 <section id="s-luong"><p class="intro">Gõ lương, xem ngay tiền về tay.</p>
 <div class="grid"><div class="card">
@@ -211,7 +211,7 @@ const LINK='Tính thử tại Hộp công cụ Tiền Dễ Hiểu (YouTube @tien
 
 function luong(){const o={npt:int('l-npt',0,9),vung:$('l-vung').value,base:num('l-base')||0,mien:num('l-mien')||0};const v=num('l-sal')||0;
  $('l-sal-lab').textContent=st.dir=='g'?'Lương gross':'Lương net muốn nhận';
- const r=st.dir=='g'||v<=0?g2n(v,o):n2g(v,o);const ti=r.ti;const wm=st.dir=='g'&&o.mien>v&&v>0?warn('Khoản miễn thuế không thể lớn hơn lương. Kiểm tra lại số ở ô Khoản miễn thuế.'):'';
+ const r=st.dir=='g'||v<=0?g2n(v,o):n2g(v,o);const ti=r.ti;const wm=st.dir=='g'&&o.mien>=v&&v>0?warn('Khoản miễn thuế không thể bằng hoặc lớn hơn lương. Kiểm tra lại số ở ô Khoản miễn thuế.'):'';
  $('l-out').innerHTML=wm+(st.dir=='g'?`<p class="lab">Lương net về tay mỗi tháng</p><div class="big">${f(r.net)}</div>`:`<p class="lab">Cần thỏa thuận lương gross</p><div class="big">${f(r.g)}</div>`)+
  bar([['Về tay',r.net,'#2bb3a3'],['Bảo hiểm',r.bh,'#f8c63d'],['Thuế',r.t,'#e85d5d']])+
  rows([['Lương gross',f(r.g)],['Bảo hiểm (bạn đóng)','− '+f(r.bh),'m'],['Thuế TNCN','− '+f(r.t),'m'],['Lương net',f(r.net),'t']])+
@@ -259,7 +259,7 @@ function bhc(){const base=num('b-base')||0,v=$('b-vung').value,sex=$('b-sex').va
  `<p class="note">Ước tính theo mức lương hôm nay; lương hưu thật tính trên bình quân lương cả quá trình, có điều chỉnh trượt giá. Thất nghiệp: 60% lương đóng, tối đa 5 lần lương tối thiểu vùng, cần đóng đủ 12 tháng trong 24 tháng.</p>`+share('bhxh');
  shareText.bhxh=`Lương đóng BH ${f(base)}: mỗi tháng ${f(me+i.cty)} vào bảo hiểm mang tên mình (mình ${f(me)}, công ty ${f(i.cty)}). ${LINK}`}
 
-function rateIn(){const el=$('k-r');let v=parseFloat((el.value||'0').replace(',','.'));if(!isFinite(v)||v<0)v=0;if(v>30){v=30;el.value='30'}return v}
+function rateIn(){const el=$('k-r');if(el.value.trim()==='')return 0;let v=parseFloat(el.value.replace(',','.'));if(!isFinite(v)||v<0||!/^\s*\d+([.,]\d*)?\s*$/.test(el.value)){v=isFinite(v)&&v>0?Math.min(v,30):0;el.value=String(v)}if(v>30){v=30;el.value='30'}return v}
 function lk(){const o={start:num('k-start')||0,monthly:num('k-m')||0,rate:rateIn(),years:int('k-y',1,50)};const r=laikep(o);
  const late=o.years>5?laikep({...o,years:o.years-5}):null;
  $('k-out').innerHTML=`<p class="lab">Sau ${o.years} năm bạn có</p><div class="big">${f(r.bal)}</div><p style="margin:0">Tiền bạn bỏ vào ${f(r.dep)}, tiền lãi đẻ ra <b>${f(r.int)}</b>.</p><div class="fig"><svg id="k-svg" role="img" aria-label="Biểu đồ số dư theo năm"></svg></div><div class="key"><span style="--c:#2bb3a3">Tổng số dư</span><span style="--c:#f8c63d">Tiền gốc bạn bỏ vào</span></div>`+
